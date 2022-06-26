@@ -1,0 +1,59 @@
+substitutions:
+  hostname: 'export-meter'
+web_server:
+  port: 80
+esphome:
+  name: $hostname
+  platform: ESP32
+  board: esp32dev
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  fast_connect: True
+api:
+  reboot_timeout: 0s
+ota:
+logger:
+
+number:
+  - platform: template
+    name: "Export LED"
+    optimistic: true
+    min_value: -100
+    max_value: 100
+    step: 1
+    id: "id_percentage_from_ha"
+
+light:
+  - platform: fastled_clockless
+    chipset: WS2812
+    pin: GPIO13
+    num_leds: 24
+    rgb_order: BRG
+    name: "FastLED WS2811 Light"
+    effects:
+      - addressable_lambda:
+          name: "Export amount"
+          update_interval: 5000ms
+          lambda: |-
+            const int total_leds=it.size();  // you can change that if you don't want all the leds to be used
+            float percentage = id(id_percentage_from_ha).state;
+            int brightness = 30;
+            if (isnan(percentage)) {
+             percentage = 0;
+            }
+            int lit_leds = ceil(total_leds*percentage/100.0);
+            ESP_LOGD("Export", "%d of %d led are lit", lit_leds, total_leds);
+            ESP_LOGD("Export", "Percentage %f", percentage);
+
+            it.all() = Color::BLACK;
+            if (lit_leds == 0) {
+              it[0] = ESPColor(brightness,0,0);
+              it[23] = ESPColor(0,0,brightness);
+            } else {
+              if (percentage > 0) {
+                it.range(0, lit_leds) = ESPColor(brightness,0,0);
+              } else {
+                it.range(total_leds + lit_leds, total_leds) = ESPColor(0,0,brightness);
+              }
+            }
