@@ -30,21 +30,22 @@ light:
     pin: GPIO13
     num_leds: 24
     rgb_order: BRG
-    name: "FastLED WS2811 Light"
+    name: "FastLED WS2812"
     effects:
       - addressable_lambda:
           name: "Export amount"
-          update_interval: 5000ms
+          update_interval: 500ms
           lambda: |-
-            const int total_leds=it.size();  // you can change that if you don't want all the leds to be used
+            const int total_leds=it.size();
+            const int brightness = 30;
             float percentage = id(id_percentage_from_ha).state;
-            int brightness = 30;
             if (isnan(percentage)) {
              percentage = 0;
             }
-            int lit_leds = ceil(total_leds*percentage/100.0);
-            ESP_LOGD("Export", "%d of %d led are lit", lit_leds, total_leds);
-            ESP_LOGD("Export", "Percentage %f", percentage);
+            const int lit_leds = ceil(total_leds*percentage/100.0);
+
+            // ESP_LOGD("Export", "%d of %d led are lit", lit_leds, total_leds);
+            // ESP_LOGD("Export", "Percentage %f", percentage);
 
             it.all() = Color::BLACK;
             if (lit_leds == 0) {
