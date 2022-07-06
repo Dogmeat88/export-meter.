@@ -17,35 +17,40 @@ logger:
 
 number:
   - platform: template
-    name: "Export LED"
+    name: "Percentage input"
     optimistic: true
     min_value: -100
     max_value: 100
     step: 1
-    id: "id_percentage_from_ha"
+    initial_value: 0.00
+    id: id_percentage_from_ha
 
 light:
   - platform: fastled_clockless
+    id: id_power_led_ring
     chipset: WS2812
     pin: GPIO13
     num_leds: 24
     rgb_order: BRG
-    name: "FastLED WS2812"
+    name: "Power LED Ring"
+    restore_mode: ALWAYS_ON
+    on_turn_on:
+      then:
+        - light.turn_on:
+            id: id_power_led_ring
+            effect: "Power effect"
     effects:
       - addressable_lambda:
-          name: "Export amount"
+          name: "Power effect"
           update_interval: 500ms
           lambda: |-
-            const int total_leds=it.size();
+            const int total_leds = it.size();
             const int brightness = 30;
             float percentage = id(id_percentage_from_ha).state;
             if (isnan(percentage)) {
              percentage = 0;
             }
             const int lit_leds = ceil(total_leds*percentage/100.0);
-
-            // ESP_LOGD("Export", "%d of %d led are lit", lit_leds, total_leds);
-            // ESP_LOGD("Export", "Percentage %f", percentage);
 
             it.all() = Color::BLACK;
             if (lit_leds == 0) {

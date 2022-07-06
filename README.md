@@ -2,8 +2,8 @@
 Display power import/export via an RGB LED strip/ring
 
 ## Hardware
- * [ESP32-WROOM-32D](https://s.click.aliexpress.com/e/_DC8vHNH)
- * [WS2812B Pixel Ring](https://s.click.aliexpress.com/e/_DFNlQ3H)
+ * [ESP32-WROOM-32D](https://s.click.aliexpress.com/e/_DnBZ0rd)
+ * [WS2812 Pixel Ring](https://s.click.aliexpress.com/e/_DFNlQ3H)
 
 ## Images
 ![Case Parts](./assets/case-photo.png)
@@ -20,7 +20,7 @@ trigger:
 condition: []
 action:
   - service: number.set_value
-    entity_id: number.export_led
+    entity_id: number.percentage_input
     data:
       value: |
         {% set power = states('sensor.emoncms_grid_consumption')|float %}
