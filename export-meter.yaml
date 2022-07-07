@@ -24,6 +24,14 @@ number:
     step: 1
     initial_value: 0.00
     id: id_percentage_from_ha
+  - platform: template
+    name: "Brightness input"
+    optimistic: true
+    min_value: 30
+    max_value: 254
+    step: 1
+    initial_value: 50.0
+    id: id_brightness
 
 light:
   - platform: fastled_clockless
@@ -45,7 +53,7 @@ light:
           update_interval: 500ms
           lambda: |-
             const int total_leds = it.size();
-            const int brightness = 30;
+            const int brightness = id(id_brightness).state;
             float percentage = id(id_percentage_from_ha).state;
             if (isnan(percentage)) {
              percentage = 0;
