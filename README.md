@@ -1,6 +1,13 @@
 # Export Meter
 Display power import/export via an RGB LED strip/ring
 
+## Prerequisites
+ * [Home Assistant Setup](https://www.home-assistant.io/)
+ * Power usage feed. I.e.
+   * [emonPi](https://guide.openenergymonitor.org/technical/emonpi/)
+   * [ESP32 Energy Meter](https://github.com/CircuitSetup/Expandable-6-Channel-ESP32-Energy-Meter)
+
+
 ## Hardware
  * [ESP32-WROOM-32D](https://s.click.aliexpress.com/e/_DnBZ0rd)
  * [WS2812 Pixel Ring](https://s.click.aliexpress.com/e/_DFNlQ3H)
