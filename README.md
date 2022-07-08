@@ -15,7 +15,13 @@ Display power import/export via an RGB LED strip/ring
 ## Installation
 [Install ESPHome](https://esphome.io/guides/installing_esphome.html)
 
-Run: ```esphome run export-meter.yaml```
+Create a secrets.yaml file and add your Wi-Fi credentials in this format
+```
+wifi_ssid: '<SSID>'
+wifi_password: '<PASSWORD>'
+```
+
+Then run: ```esphome run export-meter.yaml```
 
 ## Images
 
