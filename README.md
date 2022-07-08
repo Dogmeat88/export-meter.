@@ -2,7 +2,7 @@
 Display power import/export via an RGB LED strip/ring
 
 ## Prerequisites
- * [Home Assistant Setup](https://www.home-assistant.io/)
+ * [Home Assistant](https://www.home-assistant.io/)
  * Power usage feed. I.e.
    * [emonPi](https://guide.openenergymonitor.org/technical/emonpi/)
    * [ESP32 Energy Meter](https://github.com/CircuitSetup/Expandable-6-Channel-ESP32-Energy-Meter)
@@ -11,6 +11,11 @@ Display power import/export via an RGB LED strip/ring
 ## Hardware
  * [ESP32-WROOM-32D](https://s.click.aliexpress.com/e/_DnBZ0rd)
  * [WS2812 Pixel Ring](https://s.click.aliexpress.com/e/_DFNlQ3H)
+
+## Installation
+[Install ESPHome](https://esphome.io/guides/installing_esphome.html)
+
+Run: ```esphome run export-meter.yaml```
 
 ## Images
 
@@ -32,11 +37,15 @@ Case Model
 
 Home Assistant Entity
 
-![Case Parts](./assets/HA.png)
+![Home Assistant Entity](./assets/HA.png)
 
 EspHome Web
 
-![Case Parts](./assets/Esphome.png)
+![Esphome Web](./assets/Esphome.png)
+
+Infrastructure
+
+![Infrastructure](./assets/infrastructure.png)
 
 ## Home Assistant integration - example automation
 ```
