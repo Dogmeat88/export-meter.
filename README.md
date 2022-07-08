@@ -15,21 +15,27 @@ Display power import/export via an RGB LED strip/ring
 ## Images
 
 Exporting Power
+
 ![Export](./assets/Export01.png)
 
 Importing Power
+
 ![Import](./assets/Import01.png)
 
 Case Open
+
 ![Import2](./assets/Import02.png)
 
 Case Model
+
 ![Case Parts](./assets/case-parts.png)
 
 Home Assistant Entity
+
 ![Case Parts](./assets/HA.png)
 
 EspHome Web
+
 ![Case Parts](./assets/Esphome.png)
 
 ## Home Assistant integration - example automation
