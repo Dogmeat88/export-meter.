@@ -53,6 +53,10 @@ Infrastructure
 
 ![Infrastructure](./assets/infrastructure.png)
 
+Wiring
+
+![Wiring](./assets/wiring.png)
+
 ## Home Assistant integration - example automation
 ```
 alias: Map Export to LED
