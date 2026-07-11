@@ -1,8 +1,6 @@
 # Export Meter
 Display power import/export via an RGB LED strip/ring
 
-**Disclosure:** This README contains affiliate links. I may earn a commission from qualifying purchases. #Ad
-
 ## Prerequisites
  * [Home Assistant](https://www.home-assistant.io/)
  * Power usage feed. I.e.
